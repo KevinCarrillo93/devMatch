@@ -1,0 +1,161 @@
+.profile {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 0 5px;
+  padding: 10px;
+  div {
+    line-height: 14px;
+    small {
+      font-size: 12px;
+    }
+  }
+  img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+
+.profileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0 5px;
+  padding: 5px 10px;
+}
+
+.profileNav div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.profileNav div:hover {
+  background-color: var(--primary-dark);
+  border-radius: 10px;
+  color: var(--primary-light);
+  font-weight: bold;
+}
+
+.profileContentHeader {
+  margin: 10px 10px;
+}
+
+.profileContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  form {
+    width: 1000px;
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0px;
+    padding: 20px 30px;
+    gap: 10px;
+    background-color: var(--form-bg);
+    border-radius: 10px;
+    label {
+      font-size: 12px;
+    }
+    input {
+      width: 460px;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--text-primary);
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--text-primary);
+    }
+  }
+}
+
+.formPair {
+  display: flex;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.habilities {
+  display: flex;
+  gap: 10px;
+  span {
+    background-color: var(--primary-dark);
+    color: var(--primary-light);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+}
+
+.fileUpload input[type="file"] {
+  display: none; /* Oculta el input real */
+}
+
+.uploadBox {
+  border: 2px dashed #475569; /* Gris azulado */
+  border-radius: 8px;
+  padding: 3rem 1rem;
+  text-align: center;
+  background: #1e293b; /* Fondo dark */
+  cursor: pointer;
+  display: block;
+  transition: border-color 0.2s ease;
+}
+
+.uploadBox:hover {
+  border-color: #64748b;
+}
+
+.uploadContent {
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.uploadContent svg {
+  color: #94a3b8;
+}
+
+.uploadContent strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.uploadContent span {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.button {
+  width: 200px;
+  align-self: flex-end;
+  margin: 20px 0px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #334155; /* color */
+  margin: 5px 0; /* espacio */
+}

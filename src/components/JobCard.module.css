@@ -1,0 +1,17 @@
+.jobTitle {
+  text-decoration: none;
+  color: inherit;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.jobDetails {
+  text-decoration: none;
+  color: var(--color-primary-light);
+  background: none;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}
