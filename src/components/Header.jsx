@@ -1,6 +1,8 @@
 import { NavLink } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 export function Header() {
+  const { isLoggedIn, login, logout } = useAuth();
   return (
     <header>
       <NavLink to="/" style={{ textDecoration: "none" }}>
@@ -38,6 +40,11 @@ export function Header() {
         >
           Perfil
         </NavLink>
+        {isLoggedIn ? (
+          <button onClick={logout}>Cerrar sesión</button>
+        ) : (
+          <button onClick={login}>Iniciar sesión</button>
+        )}
       </nav>
     </header>
   );

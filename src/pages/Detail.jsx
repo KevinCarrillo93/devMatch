@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Spinner from "../components/Spinner.jsx";
 import { Link } from "../components/Link.jsx";
 import snarkdown from "snarkdown";
+import { useAuth } from "../hooks/useAuth";
 
 function JobSection({ title, content }) {
   const htmlContent = snarkdown(content);
@@ -21,6 +22,7 @@ export default function JobDetail() {
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { isLoggedIn } = useAuth();
 
   useEffect(() => {
     fetch(`https://jscamp-api.vercel.app/api/jobs/${jobId}`)
@@ -65,7 +67,13 @@ export default function JobDetail() {
               {job.empresa} | {job.ubicacion}
             </small>
           </div>
-          <button>Aplicar ahora</button>
+          {isLoggedIn ? (
+            <button>Aplicar ahora</button>
+          ) : (
+            <button onClick={() => navigateTo("/login")}>
+              Iniciar sesión para aplicar
+            </button>
+          )}
         </section>
         <JobSection
           title="Descripción del puesto"

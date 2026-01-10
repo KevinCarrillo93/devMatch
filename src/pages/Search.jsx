@@ -3,7 +3,6 @@ import { Pagination } from "../components/Pagination.jsx";
 import { SearchFormSection } from "../components/SearchFormSection.jsx";
 import { JobListings } from "../components/JobListings.jsx";
 import Spinner from "../components/Spinner.jsx";
-import { useRouter } from "../hooks/useRouter.jsx";
 import { useSearchParams } from "react-router";
 
 const RESULTS_PER_PAGE = 4;
@@ -30,8 +29,6 @@ const useFilters = () => {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const { navigateTo } = useRouter();
-
   const showClearFiltersButton = Object.values(filters).some((value) => value);
 
   useEffect(() => {
@@ -39,21 +36,19 @@ const useFilters = () => {
       try {
         setLoading(true);
 
-        const params = new URLSearchParams();
-        if (textToFilter) params.append("text", textToFilter);
-        if (filters.technology) params.append("technology", filters.technology);
-        if (filters.location) params.append("type", filters.location);
+        if (textToFilter) setSearchParams("text", textToFilter);
+        if (filters.technology)
+          setSearchParams("technology", filters.technology);
+        if (filters.location) setSearchParams("type", filters.location);
         if (filters.experienceLevel)
-          params.append("level", filters.experienceLevel);
+          setSearchParams("level", filters.experienceLevel);
 
         const offset = (currentPage - 1) * RESULTS_PER_PAGE;
-        params.append("offset", offset);
-        params.append("limit", RESULTS_PER_PAGE);
-
-        const queryParams = params.toString();
+        setSearchParams("offset", offset);
+        setSearchParams("limit", RESULTS_PER_PAGE);
 
         const response = await fetch(
-          `https://jscamp-api.vercel.app/api/jobs?${queryParams}`
+          `https://jscamp-api.vercel.app/api/jobs?${searchParams}`
         );
         const json = await response.json();
         setJobs(json.data);
