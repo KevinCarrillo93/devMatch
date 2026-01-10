@@ -1,8 +1,36 @@
 import { NavLink } from "react-router";
-import { useAuth } from "../hooks/useAuth";
+import { useAuthStore } from "../store/authStore";
+import { useFavoritesStore } from "../store/favoritesStore";
+
+const HeaderUserButton = () => {
+  const { isLoggedIn, login, logout } = useAuthStore();
+  const { countFavorites, clearFavorites } = useFavoritesStore();
+  const numberFavorites = countFavorites();
+
+  const handleLogout = () => {
+    logout();
+    clearFavorites();
+  };
+
+  return (
+    <>
+      {isLoggedIn && (
+        <NavLink
+          className={({ isActive }) => {
+            return isActive ? "nav-link-active" : "";
+          }}
+          to="/profile"
+        >
+          Perfil (❤️{numberFavorites})
+        </NavLink>
+      )}
+      {isLoggedIn && <button onClick={handleLogout}>Cerrar sesión</button>}
+      {!isLoggedIn && <button onClick={login}>Iniciar sesión</button>}
+    </>
+  );
+};
 
 export function Header() {
-  const { isLoggedIn, login, logout } = useAuth();
   return (
     <header>
       <NavLink to="/" style={{ textDecoration: "none" }}>
@@ -32,19 +60,7 @@ export function Header() {
         >
           Empleos
         </NavLink>
-        <NavLink
-          className={({ isActive }) => {
-            return isActive ? "nav-link-active" : "";
-          }}
-          to="/profile"
-        >
-          Perfil
-        </NavLink>
-        {isLoggedIn ? (
-          <button onClick={logout}>Cerrar sesión</button>
-        ) : (
-          <button onClick={login}>Iniciar sesión</button>
-        )}
+        <HeaderUserButton />
       </nav>
     </header>
   );

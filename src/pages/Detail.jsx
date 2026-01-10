@@ -4,7 +4,26 @@ import { useState, useEffect } from "react";
 import Spinner from "../components/Spinner.jsx";
 import { Link } from "../components/Link.jsx";
 import snarkdown from "snarkdown";
-import { useAuth } from "../hooks/useAuth";
+import { useAuthStore } from "../store/authStore.jsx";
+import { useFavoritesStore } from "../store/favoritesStore.jsx";
+
+function JobCardFavoriteButton({ jobId }) {
+  const { isFavorite, toggleFavorite } = useFavoritesStore();
+  return (
+    <button onClick={() => toggleFavorite(jobId)}>
+      {isFavorite(jobId) ? "❤️" : "🤍"}
+    </button>
+  );
+}
+
+function JobApplyButton({ jobId }) {
+  const { isLoggedIn } = useAuthStore();
+  return (
+    <button onClick={() => navigateTo("/login")}>
+      Iniciar sesión para aplicar
+    </button>
+  );
+}
 
 function JobSection({ title, content }) {
   const htmlContent = snarkdown(content);
@@ -22,7 +41,7 @@ export default function JobDetail() {
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn } = useAuthStore();
 
   useEffect(() => {
     fetch(`https://jscamp-api.vercel.app/api/jobs/${jobId}`)
@@ -67,13 +86,8 @@ export default function JobDetail() {
               {job.empresa} | {job.ubicacion}
             </small>
           </div>
-          {isLoggedIn ? (
-            <button>Aplicar ahora</button>
-          ) : (
-            <button onClick={() => navigateTo("/login")}>
-              Iniciar sesión para aplicar
-            </button>
-          )}
+          <JobApplyButton jobId={job.id} />
+          <JobCardFavoriteButton jobId={job.id} />
         </section>
         <JobSection
           title="Descripción del puesto"

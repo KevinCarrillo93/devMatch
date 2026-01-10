@@ -1,19 +1,42 @@
 import { useState } from "react";
 import { Link } from "./Link";
 import styles from "./JobCard.module.css";
+import { useFavoritesStore } from "../store/favoritesStore";
+import { useAuthStore } from "../store/authStore";
 
-export function JobCard({ job }) {
+function JobCardFavoriteButton({ jobId }) {
+  const { isLoggedIn } = useAuthStore();
+  const { isFavorite, toggleFavorite } = useFavoritesStore();
+  return (
+    <button disabled={!isLoggedIn} onClick={() => toggleFavorite(jobId)}>
+      {isFavorite(jobId) ? "❤️" : "🤍"}
+    </button>
+  );
+}
+
+function JobCardApplyButton({ jobId }) {
+  const { isLoggedIn } = useAuthStore();
   const [isApplied, setIsApplied] = useState(false);
 
   const handleApplyClick = () => {
     setIsApplied(true);
   };
-
   const buttonClasses = isApplied
     ? "button-apply-job is-applied"
     : "button-apply-job";
   const buttonText = isApplied ? "Aplicado" : "Aplicar";
+  return (
+    <button
+      disabled={!isLoggedIn}
+      className={buttonClasses}
+      onClick={handleApplyClick}
+    >
+      {buttonText}
+    </button>
+  );
+}
 
+export function JobCard({ job }) {
   return (
     <article
       className="job-listing-card"
@@ -35,9 +58,8 @@ export function JobCard({ job }) {
       <Link className={styles.jobDetails} to={`/detail/${job.id}`}>
         Ver detalle
       </Link>
-      <button className={buttonClasses} onClick={handleApplyClick}>
-        {buttonText}
-      </button>
+      <JobCardApplyButton jobId={job.id} />
+      <JobCardFavoriteButton jobId={job.id} />
     </article>
   );
 }
